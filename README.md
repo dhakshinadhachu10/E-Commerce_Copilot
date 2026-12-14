@@ -1,45 +1,117 @@
-# Ecommerce Shopping Copilot
 
-Full-stack AI-powered ecommerce storefront built with **FastAPI**, **MongoDB**, and **React + Tailwind CSS**.
+# E-Commerce Shopping Copilot
 
-## Implemented Features
+Full-stack AI-powered ecommerce storefront built with **FastAPI, MongoDB, React, and Tailwind CSS**.
 
-- **Catalog & Search**: Product listing, category/brand/price/sort filters, pagination, product details, specs, and hybrid NLP + vector semantic search (`POST /api/v1/search/semantic`).
-- **Authentication & Users**: JWT access/refresh authentication, PBKDF2 password hashing, profile management, and wishlist (`POST/DELETE /api/v1/wishlist/{id}`).
-- **Cart, Checkout & Orders**: Persistent MongoDB cart with stock checks, simulated payment intents, GST & shipping calculation, and order history.
-- **Reviews & Sentiment**: Star ratings, distribution summary, and automated review sentiment analysis.
-- **AI Shopping Copilot**: Intent & entity extraction, RAG over product & store policy knowledge chunks, product recommendations, confirmable cart/compare actions, and feedback tracking.
-- **Admin Console**: Dashboard metrics, product CRUD, and order status management.
+## 🚀 Features
 
-## Run (Windows PowerShell)
+- **Product Catalog & Search:** Product listing, category, brand, price filters, sorting, pagination, and product details.
+- **Authentication:** JWT access and refresh authentication, password hashing, and profile management.
+- **Shopping Cart:** Persistent MongoDB cart with stock validation.
+- **Checkout & Orders:** Payment intent simulation, GST and shipping calculation, and order history.
+- **Reviews & Sentiment:** Product ratings, review distribution, and sentiment analysis.
+- **AI Shopping Copilot:** NLP intent detection, entity extraction, RAG, semantic search, and product recommendations.
+- **Admin Dashboard:** Dashboard metrics, product management, and order status management.
+- **Wishlist:** Add and remove products from wishlist.
 
-Terminal 1 (Backend):
+## 🛠️ Tech Stack
 
-    cd backend
-    py -m venv .venv
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-    .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    Copy-Item .env.example .env
-    docker run -d --name shop-mongo -p 27017:27017 mongodb/mongodb-atlas-local
-    python -m app.database.seed
-    uvicorn app.main:app --reload
+### Frontend
+- React.js
+- JavaScript
+- Tailwind CSS
+- Vite
 
-Terminal 2 (Frontend):
+### Backend
+- Python
+- FastAPI
+- Pydantic
+- JWT Authentication
 
-    cd frontend
-    npm install
-    Copy-Item .env.example .env
-    npm run dev
+### Database
+- MongoDB
+- PyMongo
 
-Open http://localhost:5173 (API docs: http://localhost:8000/docs).
+### AI & NLP
+- NLP
+- Vector Search
+- RAG
+- Semantic Search
 
-## Seeded Demo Accounts
+## 📁 Project Structure
 
-- **Customer**: `shopper@shoppingcopilot.local` / `Shopper@123`
-- **Admin**: `admin@shoppingcopilot.local` / `Admin@123`
+```text
+shopping-copilot/
+│
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
+```
 
-## Tests
+## ⚙️ Installation & Setup
 
-    cd backend
-    pytest
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/dhakshinadhachu10/E-Commerce_Copilot.git
+cd E-Commerce_Copilot
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Configure your MongoDB connection and other environment variables in `.env`.
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+## 🌐 Application URLs
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+
+## 🧪 Run Tests
+
+```bash
+cd backend
+pytest
+```
+
+## 👨‍💻 Developer
+
+Developed as an AI-powered E-Commerce Shopping Copilot project.
+
+**Technologies:** React | FastAPI | MongoDB | Python | NLP | RAG
+```
